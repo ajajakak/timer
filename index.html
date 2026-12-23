@@ -243,14 +243,15 @@
         save
       );
 
-      const vibrationLead = pick(saved.pre, 400, 100, 990, 10);
+      // 진동 범위: 0~990ms, 10ms 단위
+      const vibrationLead = pick(saved.pre, 400, 0, 990, 10);
       pre = makeWheel(
         document.getElementById("pre"),
-        90,
-        (vibrationLead - 100) / 10,
-        index => String(100 + index * 10),
-        save,
         100,
+        vibrationLead / 10,
+        index => String(index * 10),
+        save,
+        0,
         10
       );
 
